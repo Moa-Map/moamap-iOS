@@ -30,10 +30,10 @@ struct MoaMapApp: App {
             if let screen = UITestScreen(arguments: CommandLine.arguments) {
                 screen.view
             } else {
-                root
+                DesignPreviewRoot()
             }
             #else
-            root
+            DesignPreviewRoot()
             #endif
         }
     }

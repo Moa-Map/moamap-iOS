@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "img_cat_log.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
