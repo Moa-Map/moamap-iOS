@@ -1,5 +1,17 @@
 import SwiftUI
 
+nonisolated extension Color {
+    init(argb: UInt32) {
+        self.init(
+            .sRGB,
+            red: Double((argb >> 16) & 0xFF) / 255,
+            green: Double((argb >> 8) & 0xFF) / 255,
+            blue: Double(argb & 0xFF) / 255,
+            opacity: Double((argb >> 24) & 0xFF) / 255
+        )
+    }
+}
+
 /// 리디자인(V3) 팔레트 원색. 값은 design-system 저장소 v3.0.0 `tokens/primitive/color.json`.
 /// 화면에서 직접 쓰지 않고 `MoaMapV3Colors` 를 거친다.
 nonisolated enum MoaMapV3PrimitiveColors {
@@ -42,7 +54,6 @@ nonisolated enum MoaMapV3PrimitiveColors {
 }
 
 /// 리디자인(V3) 의미 색. 값은 design-system 저장소 v3.0.0 `tokens/semantic/color.json`.
-/// v1 `MoaMapColors` 와 이름이 같아도 값이 다르다(예: `lineNormal` 이 `lineAlternative` 보다 밝다).
 nonisolated struct MoaMapV3Colors: Sendable {
     let textNormal: Color
     let textAlternative: Color
@@ -76,4 +87,8 @@ nonisolated extension MoaMapV3Colors {
         lineNormal: MoaMapV3PrimitiveColors.primary50,
         lineAlternative: MoaMapV3PrimitiveColors.primary100
     )
+}
+
+extension EnvironmentValues {
+    @Entry var moaV3Colors: MoaMapV3Colors = .light
 }
