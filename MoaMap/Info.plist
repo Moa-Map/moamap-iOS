@@ -49,6 +49,9 @@
 		<string>nanum_square_bold.otf</string>
 		<string>nanum_square_extra_bold.otf</string>
 		<string>pretendard_regular.otf</string>
+		<string>pretendard_medium.otf</string>
+		<string>pretendard_semibold.otf</string>
+		<string>pretendard_bold.otf</string>
 	</array>
 </dict>
 </plist>

@@ -8,6 +8,9 @@ nonisolated enum MoaMapFontName {
     static let nanumSquareBold = "NanumSquareOTFB"
     static let nanumSquareExtraBold = "NanumSquareOTFEB"
     static let pretendardRegular = "Pretendard-Regular"
+    static let pretendardMedium = "Pretendard-Medium"
+    static let pretendardSemiBold = "Pretendard-SemiBold"
+    static let pretendardBold = "Pretendard-Bold"
 }
 
 nonisolated struct MoaMapTextStyle: Sendable {

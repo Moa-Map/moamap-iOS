@@ -11,6 +11,9 @@ import SwiftUI
     MoaMapFontName.nanumSquareBold,
     MoaMapFontName.nanumSquareExtraBold,
     MoaMapFontName.pretendardRegular,
+    MoaMapFontName.pretendardMedium,
+    MoaMapFontName.pretendardSemiBold,
+    MoaMapFontName.pretendardBold,
 ])
 func 등록한_폰트를_이름으로_찾을_수_있다(name: String) {
     #expect(UIFont(name: name, size: 16) != nil, "폰트를 찾지 못했다: \(name)")
@@ -47,6 +50,43 @@ func 텍스트_높이가_시안의_줄_높이와_같다(style: MoaMapTextStyle) 
         return host.sizeThatFits(in: CGSize(width: 1000, height: 1000)).height
     }
     // 3배율 화면은 1/3pt 단위로 그려져 글자와 위아래 여백이 각각 한 픽셀씩 올림될 수 있다.
+    let tolerance: CGFloat = 2.0 / 3.0
+    #expect(abs(height("지도 이름") - style.lineHeight) <= tolerance)
+    #expect(abs(height("지도 이름\n두 번째 줄") - style.lineHeight * 2) <= tolerance)
+}
+
+/// v1 과 이름이 같아도 값이 바뀐 스타일. 옛 값을 옮겨 적는 실수를 잡는다.
+@Test
+func V3_body1은_15_Medium이다() {
+    let style = MoaMapV3Typography.tokens.body1
+
+    #expect(style.fontName == MoaMapFontName.pretendardMedium)
+    #expect(style.size == 15)
+    #expect(style.lineHeight == 15 * 1.5)
+    #expect(style.letterSpacing == -0.30)
+}
+
+@Test
+func V3_subtitle1은_16_Bold이고_button2만_자간이_0이다() {
+    let t = MoaMapV3Typography.tokens
+
+    #expect(t.subtitle1.size == 16)
+    #expect(t.subtitle1.fontName == MoaMapFontName.pretendardBold)
+    #expect(t.button2.letterSpacing == 0)
+    #expect(t.button3.letterSpacing == -0.28)
+}
+
+@MainActor
+@Test(arguments: [
+    MoaMapV3Typography.tokens.title2,
+    MoaMapV3Typography.tokens.body1,
+    MoaMapV3Typography.tokens.caption2,
+])
+func V3_텍스트_높이가_시안의_줄_높이와_같다(style: MoaMapTextStyle) {
+    func height(_ text: String) -> CGFloat {
+        let host = UIHostingController(rootView: Text(text).moaTextStyle(style).fixedSize())
+        return host.sizeThatFits(in: CGSize(width: 1000, height: 1000)).height
+    }
     let tolerance: CGFloat = 2.0 / 3.0
     #expect(abs(height("지도 이름") - style.lineHeight) <= tolerance)
     #expect(abs(height("지도 이름\n두 번째 줄") - style.lineHeight * 2) <= tolerance)
