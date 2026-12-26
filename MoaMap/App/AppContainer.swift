@@ -6,6 +6,7 @@ import KakaoSDKUser
 import UIKit
 
 /// 앱의 의존성을 조립하고 앱 실행 동안 유지한다.
+/// 새 앱은 아직 화면만 있어 시작할 때 만들지 않는다. 서버를 연결할 때 `MoaMapApp` 에서 다시 만든다.
 @MainActor
 final class AppContainer {
     let apiClient: APIClient
@@ -34,7 +35,6 @@ final class AppContainer {
     let inquiryRepository: any InquiryRepository
     let reportRepository: any ReportRepository
     let blockRepository: any BlockRepository
-    let blockedUserStore: BlockedUserStore
     let locationProvider: any LocationProvider = DeviceLocationProvider()
     let collectionRepository: any CollectionRepository
     let placeImportRepository: any PlaceImportRepository
@@ -102,7 +102,6 @@ final class AppContainer {
         inquiryRepository = InquiryRepositoryImpl(client: apiClient)
         reportRepository = ReportRepositoryImpl(client: apiClient)
         blockRepository = BlockRepositoryImpl(client: apiClient)
-        blockedUserStore = BlockedUserStore(repository: blockRepository)
     }
 
     convenience init(bundle: Bundle) throws {
@@ -184,111 +183,6 @@ final class AppContainer {
 
     func makeLoginViewModel() -> LoginViewModel {
         LoginViewModel(repository: authRepository)
-    }
-
-    func makeExploreViewModel() -> ExploreViewModel {
-        ExploreViewModel(repository: exploreRepository, officialMapRepository: officialMapRepository)
-    }
-
-    func makeCommunityMapListViewModel() -> CommunityMapListViewModel {
-        CommunityMapListViewModel(repository: exploreRepository, sleep: { try await Task.sleep(for: $0) })
-    }
-
-    func makeOfficialMapListViewModel() -> OfficialMapListViewModel {
-        OfficialMapListViewModel(repository: officialMapRepository)
-    }
-
-    func makeDensityMapViewModel() -> DensityMapViewModel {
-        DensityMapViewModel(repository: footTrafficRepository)
-    }
-
-    func makeRestroomMapViewModel() -> RestroomMapViewModel {
-        RestroomMapViewModel(repository: restroomRepository)
-    }
-
-    func makeMapIntroViewModel(mapID: Int64) -> MapIntroViewModel {
-        MapIntroViewModel(mapID: mapID, repository: mapDetailRepository)
-    }
-
-    /// 참여·나가기만 하는 공식지도 전용 화면용. 지도 상세의 다른 ViewModel 은 만들지 않는다.
-    func makeMapMembershipViewModel(mapID: Int64) -> MapDetailViewModel {
-        MapDetailViewModel(mapID: mapID, repository: mapDetailRepository)
-    }
-
-    func makeMapDetailViewModels(mapID: Int64) -> MapDetailViewModels {
-        MapDetailViewModels(
-            main: MapDetailViewModel(mapID: mapID, repository: mapDetailRepository, currentUserStore: currentUserStore),
-            personalMap: PersonalMapAddViewModel(repository: personalMapRepository),
-            review: PlaceReviewViewModel(repository: placeReviewRepository, currentUserStore: currentUserStore, now: Date.init),
-            addPlace: AddPlaceViewModel(
-                mapID: mapID, searchRepository: placeSearchRepository, addRepository: placeAddRepository,
-                sleep: { try await Task.sleep(for: $0) }
-            ),
-            member: MemberViewModel(mapID: mapID, repository: mapMemberRepository, currentUserStore: currentUserStore),
-            activity: MapActivityViewModel(mapID: mapID, repository: mapActivityRepository, now: Date.init),
-            pending: PendingRequestViewModel(mapID: mapID, repository: pendingPlaceRepository),
-            posts: MapPostListViewModel(mapID: mapID, repository: mapPostRepository),
-            postCalendar: MapPostCalendarViewModel(mapID: mapID, repository: mapPostRepository, timeZone: .current, now: Date.init),
-            postCreate: MapPostCreateViewModel(mapID: mapID, repository: mapPostRepository),
-            postDetail: MapPostDetailViewModel(
-                mapID: mapID, repository: mapPostCommentRepository, postRepository: mapPostRepository,
-                currentUserStore: currentUserStore
-            ),
-            reviewModeration: makeModerationViewModel(),
-            postModeration: makeModerationViewModel(),
-            makeEditMap: makeEditMapViewModel(map:),
-            makeEditPlace: { [mapDetailRepository, placeAddRepository] place in
-                PlaceEditViewModel(place: place, mapID: mapID, repository: mapDetailRepository, photoRepository: placeAddRepository)
-            }
-        )
-    }
-
-    func makeModerationViewModel() -> ModerationViewModel {
-        ModerationViewModel(reportRepository: reportRepository, blockedUsers: blockedUserStore)
-    }
-
-    func makeCollectionViewModel() -> CollectionViewModel {
-        CollectionViewModel(repository: collectionRepository, mapRepository: mapDetailRepository)
-    }
-
-    func makeCreateMapViewModel() -> CreateMapViewModel {
-        CreateMapViewModel(repository: collectionRepository, importRepository: placeImportRepository)
-    }
-
-    func makeEditMapViewModel(map: MapDetail) -> EditMapViewModel {
-        EditMapViewModel(map: map, repository: collectionRepository)
-    }
-
-    func makePlaceImportViewModel(source: PlaceImportSource, url: String) -> PlaceImportViewModel {
-        PlaceImportViewModel(source: source, url: url, importRepository: placeImportRepository, collectionRepository: collectionRepository)
-    }
-
-    func makeProfileEditViewModel() -> ProfileEditViewModel {
-        ProfileEditViewModel(repository: userRepository)
-    }
-
-    func makeSettingsViewModel() -> SettingsViewModel {
-        SettingsViewModel(repository: authRepository, termsRepository: termsRepository)
-    }
-
-    func makeNoticeListViewModel() -> NoticeListViewModel {
-        NoticeListViewModel(repository: noticeRepository, timeZone: .current)
-    }
-
-    func makeNoticeDetailViewModel(noticeID: Int64) -> NoticeDetailViewModel {
-        NoticeDetailViewModel(noticeID: noticeID, repository: noticeRepository, timeZone: .current)
-    }
-
-    func makeNotificationListViewModel() -> NotificationListViewModel {
-        NotificationListViewModel(repository: notificationRepository, timeZone: .current, now: Date.init)
-    }
-
-    func makeInquiryViewModel() -> InquiryViewModel {
-        InquiryViewModel(repository: inquiryRepository, userRepository: userRepository)
-    }
-
-    func makeBlockListViewModel() -> BlockListViewModel {
-        BlockListViewModel(blockedUsers: blockedUserStore)
     }
 
     func makeTermsGateViewModel() -> TermsGateViewModel {
