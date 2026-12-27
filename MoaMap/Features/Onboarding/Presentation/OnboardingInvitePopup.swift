@@ -7,19 +7,24 @@ struct OnboardingInvitePopup: View {
     @Environment(\.moaTypography) private var typography
 
     var body: some View {
-        ZStack {
-            colors.backgroundDim
-                .ignoresSafeArea()
-                .accessibilityHidden(true)
-            // 큰 글자에서 화면을 넘치면 팝업 안에서 스크롤한다.
-            ViewThatFits(in: .vertical) {
-                card
-                ScrollView { card }
+        GeometryReader { proxy in
+            ZStack {
+                colors.backgroundDim
+                    .accessibilityHidden(true)
+                // 큰 글자에서 화면을 넘치면 팝업 안에서 스크롤한다.
+                ViewThatFits(in: .vertical) {
+                    card
+                    ScrollView { card }
+                }
+                .background(MoaMapPrimitiveColors.white, in: RoundedRectangle(cornerRadius: MoaMapRadius.radius16))
+                .clipShape(RoundedRectangle(cornerRadius: MoaMapRadius.radius16))
+                .frame(maxWidth: 320)
+                .padding(20)
+                // 화면 한가운데에 두되 위아래 안전 영역은 넘지 않는다.
+                .padding(.vertical, max(proxy.safeAreaInsets.top, proxy.safeAreaInsets.bottom))
             }
-            .background(MoaMapPrimitiveColors.white, in: RoundedRectangle(cornerRadius: MoaMapRadius.radius16))
-            .clipShape(RoundedRectangle(cornerRadius: MoaMapRadius.radius16))
-            .frame(maxWidth: 320)
-            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea()
         }
         .background { PresenterAccessibilityHider() }
         .accessibilityAction(.escape, onClose)
@@ -30,7 +35,7 @@ struct OnboardingInvitePopup: View {
             VStack(spacing: 4) {
                 Text(OnboardingSample.inviteTitle)
                     .moaTextStyle(typography.title3)
-                    .foregroundStyle(colors.textNormal)
+                    .foregroundStyle(Color.onboardingTitle)
                     .accessibilityAddTraits(.isHeader)
                 Text("친구를 초대해서 같이 모아봐요")
                     .moaTextStyle(typography.body1)
@@ -49,7 +54,7 @@ struct OnboardingInvitePopup: View {
                     .moaTextStyle(typography.button0)
                     .foregroundStyle(colors.textWhite)
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(MoaMapPrimitiveColors.black, in: Capsule())
+                    .background { Capsule().fill(MoaMapPrimitiveColors.black).moaShadow(.button) }
                     .contentShape(Capsule())
             }
             .padding(.top, 16)
@@ -68,7 +73,7 @@ struct OnboardingInvitePopup: View {
     }
 
     private var linkBox: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 9) {
             Image(decorative: "icon-link")
                 .resizable()
                 .frame(width: 20, height: 20)
@@ -82,6 +87,8 @@ struct OnboardingInvitePopup: View {
                 HStack(spacing: 4) {
                     Image(.iconDuplicate)
                         .resizable()
+                        // 아이콘 파일에 빈 여백이 있어 20 으로 그리고 자리는 16 만 쓴다.
+                        .frame(width: 20, height: 20)
                         .frame(width: 16, height: 16)
                     Text("복사")
                         .moaTextStyle(typography.button2)
@@ -92,7 +99,8 @@ struct OnboardingInvitePopup: View {
             }
             .accessibilityLabel(A11yLabel.copyInviteLink)
         }
-        .padding(.horizontal, 12)
+        .padding(.leading, 16)
+        .padding(.trailing, 21)
         .frame(minHeight: 50)
         .overlay {
             RoundedRectangle(cornerRadius: MoaMapRadius.radius12)

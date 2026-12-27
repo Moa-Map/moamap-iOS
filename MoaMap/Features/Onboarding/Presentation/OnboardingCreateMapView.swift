@@ -14,7 +14,7 @@ struct OnboardingCreateMapView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("첫 지도를 만들어요")
                         .moaTextStyle(typography.title1)
-                        .foregroundStyle(MoaMapPrimitiveColors.black)
+                        .foregroundStyle(Color.onboardingTitle)
                         .accessibilityAddTraits(.isHeader)
                     Text("이름이랑 처음 담을 장소를 준비해뒀어요.")
                         .moaTextStyle(typography.subtitle2)
@@ -105,7 +105,7 @@ struct OnboardingCreateMapView: View {
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
             .moaTextStyle(typography.title3)
-            .foregroundStyle(colors.textNormal)
+            .foregroundStyle(Color.onboardingTitle)
             .accessibilityAddTraits(.isHeader)
     }
 }

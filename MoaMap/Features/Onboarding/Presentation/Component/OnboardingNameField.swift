@@ -26,6 +26,8 @@ struct OnboardingNameField: View {
                 } label: {
                     Image(.iconCancle)
                         .resizable()
+                        // 아이콘 파일에 빈 여백이 있어 24 로 그리고 자리는 20 만 쓴다.
+                        .frame(width: 24, height: 24)
                         .frame(width: 20, height: 20)
                         .foregroundStyle(MoaMapPrimitiveColors.primary550)
                         .contentShape(MinimumTapArea())

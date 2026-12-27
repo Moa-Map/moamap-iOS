@@ -5,22 +5,22 @@ struct OnboardingIntroView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            // 시안(852)에서 그림과 버튼을 뺀 여백을 위 · 가운데 · 아래 149:109:109 로 나눈다.
-            let freeSpace = max(0, proxy.size.height - 274 - 118)
+            // 시안(852)에서 그림과 버튼을 뺀 여백을 위 · 가운데 · 아래 149:100:109 로 나눈다.
+            let freeSpace = max(0, proxy.size.height - 283 - 118)
             VStack(spacing: 0) {
                 ScrollView {
                     VStack(spacing: 14) {
                         Image(.catIntro)
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 306, height: 204)
+                            .frame(width: 300, height: 213)
                         Image(.logoText)
                             .resizable()
                             .frame(width: 200, height: 56)
                     }
                     .accessibilityHidden(true)
                     .frame(maxWidth: .infinity)
-                    .padding(.top, freeSpace * 149 / 367)
+                    .padding(.top, freeSpace * 149 / 358)
                 }
                 .scrollBounceBehavior(.basedOnSize)
 
@@ -37,7 +37,7 @@ struct OnboardingIntroView: View {
                     )
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, max(14, freeSpace * 109 / 367))
+                .padding(.bottom, max(14, freeSpace * 109 / 358))
             }
         }
         .background { OnboardingBackground() }

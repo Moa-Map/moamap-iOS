@@ -1,5 +1,10 @@
 import SwiftUI
 
+extension Color {
+    /// 시안의 제목 색. 토큰에 없다.
+    static let onboardingTitle = Color(argb: 0xFF1A_1C1E)
+}
+
 /// 첫 화면을 뺀 온보딩 화면의 틀. 상단 바와 `header` · `footer` 는 고정이고 `content` 만 스크롤된다.
 struct OnboardingScaffold<Header: View, Content: View, Footer: View>: View {
     let onBack: () -> Void

@@ -41,13 +41,15 @@ struct OnboardingResultView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("이렇게 준비해뒀어요")
                 .moaTextStyle(typography.title3)
-                .foregroundStyle(colors.textNormal)
+                .foregroundStyle(Color.onboardingTitle)
             Text(OnboardingSample.resultDescription)
                 .moaTextStyle(typography.body3)
                 .foregroundStyle(colors.textAssistive)
-            planRow(icon: "tab-map", title: "첫 지도 이름", value: OnboardingSample.firstMapName)
-            planRow(icon: "icon-friends", title: "함께할 사람", value: OnboardingSample.companionPlan)
-            planRow(icon: "icon-ping", title: "처음 담을 장소", value: OnboardingSample.firstPlaces)
+            VStack(alignment: .leading, spacing: 0) {
+                planRow(icon: "tab-map", title: "첫 지도 이름", value: OnboardingSample.firstMapName)
+                planRow(icon: "icon-friends", title: "함께할 사람", value: OnboardingSample.companionPlan)
+                planRow(icon: "icon-ping", title: "처음 담을 장소", value: OnboardingSample.firstPlaces)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20)
@@ -74,7 +76,7 @@ struct OnboardingResultView: View {
                     .foregroundStyle(Color(argb: 0xFF8D_949A))
                 Text(value)
                     .moaTextStyle(typography.subtitle3)
-                    .foregroundStyle(Color(argb: 0xFF1A_1C1E))
+                    .foregroundStyle(Color.onboardingTitle)
             }
         }
         .padding(.vertical, 8)
