@@ -18,7 +18,7 @@ struct MoaMapApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            RootView()
         }
     }
 }
