@@ -13,14 +13,14 @@ private func components(_ color: Color) -> (r: Int, g: Int, b: Int, a: Int) {
 }
 
 @Test
-func V3_원색_값을_그대로_읽는다() {
-    #expect(components(MoaMapV3PrimitiveColors.primary950) == (0x0C, 0x0D, 0x0D, 0xFF))
-    #expect(components(MoaMapV3PrimitiveColors.backgroundDim) == (0x00, 0x00, 0x00, 0x33))
+func 원색_값을_그대로_읽는다() {
+    #expect(components(MoaMapPrimitiveColors.primary950) == (0x0C, 0x0D, 0x0D, 0xFF))
+    #expect(components(MoaMapPrimitiveColors.backgroundDim) == (0x00, 0x00, 0x00, 0x33))
 }
 
 @Test
-func V3_의미_색이_원색을_가리킨다() {
-    #expect(components(MoaMapV3Colors.light.textNormal) == components(MoaMapV3PrimitiveColors.primary950))
-    #expect(components(MoaMapV3Colors.light.lineNormal) == components(MoaMapV3PrimitiveColors.primary50))
-    #expect(components(MoaMapV3Colors.light.lineAlternative) == components(MoaMapV3PrimitiveColors.primary100))
+func 의미_색이_원색을_가리킨다() {
+    #expect(components(MoaMapColors.light.textNormal) == components(MoaMapPrimitiveColors.primary950))
+    #expect(components(MoaMapColors.light.lineNormal) == components(MoaMapPrimitiveColors.primary50))
+    #expect(components(MoaMapColors.light.lineAlternative) == components(MoaMapPrimitiveColors.primary100))
 }

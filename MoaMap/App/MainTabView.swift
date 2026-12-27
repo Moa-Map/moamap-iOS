@@ -15,7 +15,7 @@ struct MainTabView: View {
         }
         .overlay(alignment: .bottom) {
             // 시안은 홈 인디케이터와 상관없이 화면 맨 아래에서 20 띄운다.
-            MoaMapV3BottomBar(selection: $selection)
+            MoaMapBottomBar(selection: $selection)
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
                 .ignoresSafeArea(edges: .bottom)
@@ -25,8 +25,8 @@ struct MainTabView: View {
 
 private struct ComingSoonView: View {
     let title: String
-    @Environment(\.moaV3Colors) private var colors
-    @Environment(\.moaV3Typography) private var typography
+    @Environment(\.moaColors) private var colors
+    @Environment(\.moaTypography) private var typography
 
     var body: some View {
         VStack(spacing: 8) {

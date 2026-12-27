@@ -27,9 +27,9 @@ nonisolated struct MoaMapTextStyle: Sendable {
     var verticalPadding: CGFloat { lineSpacing / 2 }
 }
 
-/// 리디자인(V3) 글자 스타일 20종. 값은 design-system 저장소 v3.0.0 `tokens/semantic/typography.json`.
+/// 글자 스타일 20종. 값은 design-system 저장소 v3.0.0 `tokens/semantic/typography.json`.
 /// 전부 Pretendard 다. 적용은 `.moaTextStyle(_:)` 로 한다.
-nonisolated struct MoaMapV3Typography: Sendable {
+nonisolated struct MoaMapTypography: Sendable {
     let display1: MoaMapTextStyle
     let display2: MoaMapTextStyle
     let title1: MoaMapTextStyle
@@ -67,8 +67,8 @@ private nonisolated func pretendard(
     )
 }
 
-nonisolated extension MoaMapV3Typography {
-    static let tokens = MoaMapV3Typography(
+nonisolated extension MoaMapTypography {
+    static let tokens = MoaMapTypography(
         display1: pretendard(32, MoaMapFontName.pretendardBold, 1.3, -0.64),
         display2: pretendard(28, MoaMapFontName.pretendardBold, 1.3, -0.56),
         title1: pretendard(24, MoaMapFontName.pretendardBold, 1.3, -0.48),
@@ -93,7 +93,7 @@ nonisolated extension MoaMapV3Typography {
 }
 
 extension EnvironmentValues {
-    @Entry var moaV3Typography: MoaMapV3Typography = .tokens
+    @Entry var moaTypography: MoaMapTypography = .tokens
 }
 
 extension View {
