@@ -17,6 +17,7 @@ nonisolated extension Color {
 nonisolated enum MoaMapPrimitiveColors {
     static let black = Color(argb: 0xFF00_0000)
     static let white = Color(argb: 0xFFFF_FFFF)
+    static let white40 = Color(argb: 0x66FF_FFFF)
 
     // 무채색 램프. 토큰 이름이 primary 라 그대로 따른다(파랑 아님).
     static let primary950 = Color(argb: 0xFF0C_0D0D)
@@ -63,6 +64,8 @@ nonisolated struct MoaMapColors: Sendable {
     let backgroundPrimary: Color
     let backgroundSecondary: Color
     let backgroundDim: Color
+    /// 떠 있는 바처럼 뒤가 비쳐 보이는 배경.
+    let backgroundFloating: Color
     let statusError: Color
     let statusCaution: Color
     let statusSuccess: Color
@@ -81,6 +84,7 @@ nonisolated extension MoaMapColors {
         backgroundPrimary: MoaMapPrimitiveColors.backgroundPrimary,
         backgroundSecondary: MoaMapPrimitiveColors.backgroundSecondary,
         backgroundDim: MoaMapPrimitiveColors.backgroundDim,
+        backgroundFloating: MoaMapPrimitiveColors.white40,
         statusError: MoaMapPrimitiveColors.statusError,
         statusCaution: MoaMapPrimitiveColors.statusCaution,
         statusSuccess: MoaMapPrimitiveColors.statusSuccess,
