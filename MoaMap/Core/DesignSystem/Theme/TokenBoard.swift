@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-// 토큰 확인판. Xcode 캔버스에서 시안(Figma Color·Typography 페이지)과 나란히 놓고 보는 용도라
+// 토큰 확인판. Xcode 캔버스에서 시안과 나란히 놓고 보는 용도라
 // 앱 화면 어디에서도 쓰지 않는다.
 
 private struct Swatch: Identifiable {
@@ -57,6 +57,7 @@ private struct ColorBoard: View {
                     Swatch(name: "backgroundPrimary", color: colors.backgroundPrimary),
                     Swatch(name: "backgroundSecondary", color: colors.backgroundSecondary),
                     Swatch(name: "backgroundDim", color: colors.backgroundDim),
+                    Swatch(name: "backgroundFloating", color: colors.backgroundFloating),
                     Swatch(name: "statusError", color: colors.statusError),
                     Swatch(name: "statusCaution", color: colors.statusCaution),
                     Swatch(name: "statusSuccess", color: colors.statusSuccess),
@@ -137,10 +138,80 @@ private struct TypographyBoard: View {
     }
 }
 
+private struct IconBoard: View {
+    @Environment(\.moaColors) private var colors
+    @Environment(\.moaTypography) private var typography
+
+    private let icons: [(String, ImageResource)] = [
+        ("tab-home", .tabHome), ("tab-map", .tabMap), ("tab-log", .tabLog), ("tab-my", .tabMy),
+        ("arrow-left", .iconArrowLeft), ("arrow-right", .iconArrowRight),
+        ("arrow-top", .iconArrowTop), ("arrow-bottom", .iconArrowBottom),
+        ("banner-arrow", .iconBannerArrow), ("arrown-down-calendar", .iconArrownDownCalendar),
+        ("add", .iconAdd), ("close", .iconClose), ("cancle", .iconCancle), ("check", .iconCheck),
+        ("search", .iconSearch), ("reset", .iconReset), ("duplicate", .iconDuplicate), ("link", .iconLink),
+        ("download", .iconDownload), ("menu-horizontal", .iconMenuHorizontal), ("menu-vertical", .iconMenuVertical),
+        ("alarm", .iconAlarm), ("setting", .iconSetting), ("info", .iconInfo), ("friends", .iconFriends),
+        ("chat", .iconChat), ("ping", .iconPing), ("calendar", .iconCalendar), ("log-list", .iconLogList),
+        ("heart-filled", .iconHeartFilled), ("heart-outline", .iconHeartOutline), ("instagram", .iconInstagram),
+    ]
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 24) {
+                Image(.logoText)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 80), spacing: 8)], spacing: 16) {
+                    ForEach(icons, id: \.0) { name, icon in
+                        VStack(spacing: 4) {
+                            Image(icon).foregroundStyle(colors.textNormal)
+                            Text(name).moaTextStyle(typography.caption2).foregroundStyle(colors.textAssistive)
+                        }
+                    }
+                }
+            }
+            .padding(20)
+        }
+        .background(colors.textWhite)
+    }
+}
+
+private struct EffectBoard: View {
+    @Environment(\.moaColors) private var colors
+    @Environment(\.moaTypography) private var typography
+
+    var body: some View {
+        VStack(spacing: 32) {
+            card("모서리 12 · 그림자 default", radius: MoaMapRadius.radius12, shadow: .default)
+            card("모서리 16 · 그림자 button", radius: MoaMapRadius.radius16, shadow: .button)
+            card("모서리 16 · 그림자 floating", radius: MoaMapRadius.radius16, shadow: .floating)
+        }
+        .padding(20)
+        .frame(maxHeight: .infinity)
+        .background(colors.backgroundPrimary)
+    }
+
+    private func card(_ title: String, radius: CGFloat, shadow: MoaMapShadow) -> some View {
+        Text(title)
+            .moaTextStyle(typography.body1)
+            .foregroundStyle(colors.textNormal)
+            .frame(maxWidth: .infinity, minHeight: 96)
+            .background {
+                RoundedRectangle(cornerRadius: radius).fill(colors.textWhite).moaShadow(shadow)
+            }
+    }
+}
+
 #Preview("색") {
     ColorBoard()
 }
 
 #Preview("타이포") {
     TypographyBoard()
+}
+
+#Preview("아이콘") {
+    IconBoard()
+}
+
+#Preview("모서리·그림자") {
+    EffectBoard()
 }

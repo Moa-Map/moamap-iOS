@@ -16,6 +16,7 @@ private func components(_ color: Color) -> (r: Int, g: Int, b: Int, a: Int) {
 func 원색_값을_그대로_읽는다() {
     #expect(components(MoaMapPrimitiveColors.primary950) == (0x0C, 0x0D, 0x0D, 0xFF))
     #expect(components(MoaMapPrimitiveColors.backgroundDim) == (0x00, 0x00, 0x00, 0x33))
+    #expect(components(MoaMapColors.light.backgroundFloating) == (0xFF, 0xFF, 0xFF, 0x66))
 }
 
 @Test

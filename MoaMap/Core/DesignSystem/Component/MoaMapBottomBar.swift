@@ -27,7 +27,8 @@ struct MoaMapBottomBar: View {
             }
         }
         .padding(4)
-        .background(MoaMapPrimitiveColors.white.opacity(0.4), in: Capsule())
+        .background(colors.backgroundFloating, in: Capsule())
+        // 시안은 흐림 10 이지만 SwiftUI 는 흐림 세기를 정할 수 없어 가장 옅은 재질로 대신한다.
         .background(.ultraThinMaterial, in: Capsule())
         .background { shadow }
     }
@@ -35,11 +36,11 @@ struct MoaMapBottomBar: View {
     /// 바가 비쳐 보이므로 그림자를 바 바깥에만 남긴다. 안쪽까지 깔리면 바가 어두워진다.
     private var shadow: some View {
         Capsule()
-            .fill(Color(argb: 0xFF23_2D37))
-            .shadow(color: Color(argb: 0x2423_2D37), radius: 15, y: 10)
+            .fill(.black)
+            .moaShadow(.floating)
             .overlay { Capsule().blendMode(.destinationOut) }
             .compositingGroup()
-            .overlay { Capsule().inset(by: -0.5).stroke(Color(argb: 0x0A17_1817), lineWidth: 1) }
+            .overlay { Capsule().inset(by: -0.5).stroke(MoaMapShadow.floatingOutline, lineWidth: 1) }
     }
 }
 
