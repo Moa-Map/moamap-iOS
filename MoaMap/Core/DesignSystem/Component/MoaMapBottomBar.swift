@@ -1,9 +1,9 @@
 import SwiftUI
 
 /// 화면 아래에 떠 있는 알약 모양 탭 바. 시안은 아이콘만 있어 이름은 VoiceOver 로만 읽는다.
-struct MoaMapV3BottomBar: View {
+struct MoaMapBottomBar: View {
     @Binding var selection: MainTab
-    @Environment(\.moaV3Colors) private var colors
+    @Environment(\.moaColors) private var colors
 
     var body: some View {
         HStack(spacing: 0) {
@@ -18,7 +18,7 @@ struct MoaMapV3BottomBar: View {
                         .foregroundStyle(selected ? colors.textWhite : colors.textNormal)
                         .frame(maxWidth: .infinity)
                         .frame(height: 48)
-                        .background(selected ? MoaMapV3PrimitiveColors.primary950 : .clear, in: Capsule())
+                        .background(selected ? MoaMapPrimitiveColors.primary950 : .clear, in: Capsule())
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
@@ -27,7 +27,7 @@ struct MoaMapV3BottomBar: View {
             }
         }
         .padding(4)
-        .background(MoaMapV3PrimitiveColors.white.opacity(0.4), in: Capsule())
+        .background(MoaMapPrimitiveColors.white.opacity(0.4), in: Capsule())
         .background(.ultraThinMaterial, in: Capsule())
         .background { shadow }
     }
@@ -43,12 +43,12 @@ struct MoaMapV3BottomBar: View {
     }
 }
 
-#Preview("V3 하단 탭") {
+#Preview("하단 탭") {
     @Previewable @State var selection = MainTab.home
     VStack {
-        MoaMapV3BottomBar(selection: $selection)
+        MoaMapBottomBar(selection: $selection)
     }
     .padding(20)
     .frame(maxHeight: .infinity)
-    .background(MoaMapV3PrimitiveColors.backgroundPrimary)
+    .background(MoaMapPrimitiveColors.backgroundPrimary)
 }

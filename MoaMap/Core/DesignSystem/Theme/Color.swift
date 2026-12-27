@@ -12,9 +12,9 @@ nonisolated extension Color {
     }
 }
 
-/// 리디자인(V3) 팔레트 원색. 값은 design-system 저장소 v3.0.0 `tokens/primitive/color.json`.
-/// 화면에서 직접 쓰지 않고 `MoaMapV3Colors` 를 거친다.
-nonisolated enum MoaMapV3PrimitiveColors {
+/// 팔레트 원색. 값은 design-system 저장소 v3.0.0 `tokens/primitive/color.json`.
+/// 화면에서 직접 쓰지 않고 `MoaMapColors` 를 거친다.
+nonisolated enum MoaMapPrimitiveColors {
     static let black = Color(argb: 0xFF00_0000)
     static let white = Color(argb: 0xFFFF_FFFF)
 
@@ -53,8 +53,8 @@ nonisolated enum MoaMapV3PrimitiveColors {
     static let statusSuccess = Color(argb: 0xFF3D_C061)
 }
 
-/// 리디자인(V3) 의미 색. 값은 design-system 저장소 v3.0.0 `tokens/semantic/color.json`.
-nonisolated struct MoaMapV3Colors: Sendable {
+/// 의미 색. 값은 design-system 저장소 v3.0.0 `tokens/semantic/color.json`.
+nonisolated struct MoaMapColors: Sendable {
     let textNormal: Color
     let textAlternative: Color
     let textAssistive: Color
@@ -70,25 +70,25 @@ nonisolated struct MoaMapV3Colors: Sendable {
     let lineAlternative: Color
 }
 
-nonisolated extension MoaMapV3Colors {
+nonisolated extension MoaMapColors {
     /// 다크 테마는 없다.
-    static let light = MoaMapV3Colors(
-        textNormal: MoaMapV3PrimitiveColors.primary950,
-        textAlternative: MoaMapV3PrimitiveColors.primary750,
-        textAssistive: MoaMapV3PrimitiveColors.primary550,
-        textDisable: MoaMapV3PrimitiveColors.primary250,
-        textWhite: MoaMapV3PrimitiveColors.white,
-        backgroundPrimary: MoaMapV3PrimitiveColors.backgroundPrimary,
-        backgroundSecondary: MoaMapV3PrimitiveColors.backgroundSecondary,
-        backgroundDim: MoaMapV3PrimitiveColors.backgroundDim,
-        statusError: MoaMapV3PrimitiveColors.statusError,
-        statusCaution: MoaMapV3PrimitiveColors.statusCaution,
-        statusSuccess: MoaMapV3PrimitiveColors.statusSuccess,
-        lineNormal: MoaMapV3PrimitiveColors.primary50,
-        lineAlternative: MoaMapV3PrimitiveColors.primary100
+    static let light = MoaMapColors(
+        textNormal: MoaMapPrimitiveColors.primary950,
+        textAlternative: MoaMapPrimitiveColors.primary750,
+        textAssistive: MoaMapPrimitiveColors.primary550,
+        textDisable: MoaMapPrimitiveColors.primary250,
+        textWhite: MoaMapPrimitiveColors.white,
+        backgroundPrimary: MoaMapPrimitiveColors.backgroundPrimary,
+        backgroundSecondary: MoaMapPrimitiveColors.backgroundSecondary,
+        backgroundDim: MoaMapPrimitiveColors.backgroundDim,
+        statusError: MoaMapPrimitiveColors.statusError,
+        statusCaution: MoaMapPrimitiveColors.statusCaution,
+        statusSuccess: MoaMapPrimitiveColors.statusSuccess,
+        lineNormal: MoaMapPrimitiveColors.primary50,
+        lineAlternative: MoaMapPrimitiveColors.primary100
     )
 }
 
 extension EnvironmentValues {
-    @Entry var moaV3Colors: MoaMapV3Colors = .light
+    @Entry var moaColors: MoaMapColors = .light
 }

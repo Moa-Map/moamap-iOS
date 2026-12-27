@@ -15,5 +15,5 @@ nonisolated enum MainTab: String, CaseIterable, Identifiable {
         }
     }
 
-    var iconName: String { "V3/tab-\(rawValue)" }
+    var iconName: String { "tab-\(rawValue)" }
 }

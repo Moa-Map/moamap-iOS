@@ -16,8 +16,8 @@ func 등록한_폰트를_이름으로_찾을_수_있다(name: String) {
 }
 
 @Test
-func V3_body1은_15_Medium이다() {
-    let style = MoaMapV3Typography.tokens.body1
+func body1은_15_Medium이다() {
+    let style = MoaMapTypography.tokens.body1
 
     #expect(style.fontName == MoaMapFontName.pretendardMedium)
     #expect(style.size == 15)
@@ -26,8 +26,8 @@ func V3_body1은_15_Medium이다() {
 }
 
 @Test
-func V3_subtitle1은_16_Bold이고_button2만_자간이_0이다() {
-    let t = MoaMapV3Typography.tokens
+func subtitle1은_16_Bold이고_button2만_자간이_0이다() {
+    let t = MoaMapTypography.tokens
 
     #expect(t.subtitle1.size == 16)
     #expect(t.subtitle1.fontName == MoaMapFontName.pretendardBold)
@@ -38,11 +38,11 @@ func V3_subtitle1은_16_Bold이고_button2만_자간이_0이다() {
 /// 시안의 line height 는 한 줄짜리 글자에도 적용된다. 줄 사이 간격만 넣으면 한 줄 텍스트가 폰트 기본 높이로 줄어든다.
 @MainActor
 @Test(arguments: [
-    MoaMapV3Typography.tokens.title2,
-    MoaMapV3Typography.tokens.body1,
-    MoaMapV3Typography.tokens.caption2,
+    MoaMapTypography.tokens.title2,
+    MoaMapTypography.tokens.body1,
+    MoaMapTypography.tokens.caption2,
 ])
-func V3_텍스트_높이가_시안의_줄_높이와_같다(style: MoaMapTextStyle) {
+func 텍스트_높이가_시안의_줄_높이와_같다(style: MoaMapTextStyle) {
     func height(_ text: String) -> CGFloat {
         let host = UIHostingController(rootView: Text(text).moaTextStyle(style).fixedSize())
         return host.sizeThatFits(in: CGSize(width: 1000, height: 1000)).height
