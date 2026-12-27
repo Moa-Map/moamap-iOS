@@ -32,3 +32,33 @@ extension View {
         self.shadow(color: shadow.color, radius: shadow.radius, y: shadow.y)
     }
 }
+
+/// 떠 있는 바와 둥근 버튼이 함께 쓰는, 뒤가 비쳐 보이는 배경.
+private struct FloatingBackground<S: InsettableShape>: ViewModifier {
+    let shape: S
+    @Environment(\.moaColors) private var colors
+
+    func body(content: Content) -> some View {
+        content
+            .background(colors.backgroundFloating, in: shape)
+            // 시안은 흐림 10 이지만 SwiftUI 는 흐림 세기를 정할 수 없어 가장 옅은 재질로 대신한다.
+            .background(.ultraThinMaterial, in: shape)
+            .background { shadow }
+    }
+
+    /// 배경이 비쳐 보이므로 그림자를 바깥에만 남긴다. 안쪽까지 깔리면 어두워진다.
+    private var shadow: some View {
+        shape
+            .fill(.black)
+            .moaShadow(.floating)
+            .overlay { shape.blendMode(.destinationOut) }
+            .compositingGroup()
+            .overlay { shape.inset(by: -0.5).stroke(MoaMapShadow.floatingOutline, lineWidth: 1) }
+    }
+}
+
+extension View {
+    func moaFloatingBackground(in shape: some InsettableShape) -> some View {
+        modifier(FloatingBackground(shape: shape))
+    }
+}
