@@ -33,7 +33,7 @@ struct OnboardingScaffold<Header: View, Content: View, Footer: View>: View {
             footer
         }
         .background { SwipeBackEnabler() }
-        .background { OnboardingBackground() }
+        .background { MoaMapPaperBackground() }
         .toolbar(.hidden, for: .navigationBar)
         .accessibilityAction(.escape, onBack)
     }
@@ -48,21 +48,6 @@ struct OnboardingBottomButton: View {
         MoaMapButton(title: title, fillsWidth: true, action: action)
             .padding(.horizontal, 20)
             .padding(.bottom, 14)
-    }
-}
-
-struct OnboardingBackground: View {
-    var body: some View {
-        // 시안 전용 바탕색이라 토큰에 없다.
-        Color(argb: 0xFFE9_EBED)
-            .overlay {
-                Image(decorative: "bg-paper")
-                    .resizable()
-                    .scaledToFill()
-                    .opacity(0.4)
-            }
-            .clipped()
-            .ignoresSafeArea()
     }
 }
 

@@ -52,7 +52,7 @@ struct OnboardingQuestionView: View {
         case .preference:
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(PlacePreference.allCases, id: \.self) { item in
-                    OnboardingChip(title: item.title, isSelected: state.preference == item) {
+                    MoaMapChip(title: item.title, isSelected: state.preference == item) {
                         viewModel.selectPreference(item)
                     }
                 }
@@ -60,7 +60,7 @@ struct OnboardingQuestionView: View {
         case .companion:
             FlowLayout(horizontalSpacing: 12, verticalSpacing: 12) {
                 ForEach(Companion.allCases, id: \.self) { item in
-                    OnboardingChip(title: item.title, isSelected: state.companion == item) {
+                    MoaMapChip(title: item.title, isSelected: state.companion == item) {
                         viewModel.selectCompanion(item)
                     }
                 }
@@ -68,7 +68,7 @@ struct OnboardingQuestionView: View {
         default:
             FlowLayout(horizontalSpacing: 8, verticalSpacing: 12) {
                 ForEach(PlaceType.allCases, id: \.self) { item in
-                    OnboardingChip(title: item.title, isSelected: state.placeTypes.contains(item)) {
+                    MoaMapChip(title: item.title, isSelected: state.placeTypes.contains(item)) {
                         viewModel.togglePlaceType(item)
                     }
                 }
