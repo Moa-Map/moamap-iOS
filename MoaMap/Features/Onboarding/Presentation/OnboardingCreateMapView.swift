@@ -37,7 +37,7 @@ struct OnboardingCreateMapView: View {
         VStack(alignment: .leading, spacing: 12) {
             sectionTitle("지도 이름")
             OnboardingNameField(
-                text: Binding(get: { viewModel.uiState.mapName }, set: viewModel.setMapName),
+                text: Binding(get: { viewModel.uiState.mapName }, set: { viewModel.setMapName($0) }),
                 isFocused: $isNameFocused
             )
         }
@@ -82,7 +82,7 @@ struct OnboardingCreateMapView: View {
                 .accessibilityElement(children: .combine)
                 Toggle(
                     A11yLabel.inviteToggle,
-                    isOn: Binding(get: { viewModel.uiState.invitesFriend }, set: viewModel.setInvitesFriend)
+                    isOn: Binding(get: { viewModel.uiState.invitesFriend }, set: { viewModel.setInvitesFriend($0) })
                 )
                 .toggleStyle(OnboardingSwitchStyle())
             }

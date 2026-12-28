@@ -5,7 +5,7 @@ struct OnboardingView: View {
 
     var body: some View {
         NavigationStack(
-            path: Binding(get: { viewModel.uiState.path }, set: viewModel.systemDidChangePath)
+            path: Binding(get: { viewModel.uiState.path }, set: { viewModel.systemDidChangePath($0) })
         ) {
             OnboardingIntroView { viewModel.advance(from: .intro) }
                 .navigationDestination(for: OnboardingStep.self, destination: destination)
