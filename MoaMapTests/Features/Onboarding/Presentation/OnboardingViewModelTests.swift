@@ -7,6 +7,7 @@ private func viewModel(at step: OnboardingStep, companion: Companion = .friend) 
     let viewModel = OnboardingViewModel()
     while viewModel.uiState.currentStep != step {
         switch viewModel.uiState.currentStep {
+        case .terms: viewModel.setAgreesToAllTerms(true)
         case .placeTypes: viewModel.togglePlaceType(.cafe)
         case .preference: viewModel.selectPreference(.hidden)
         case .companion: viewModel.selectCompanion(companion)
@@ -27,9 +28,9 @@ struct OnboardingViewModelTests {
     }
 
     @Test
-    func 질문_세_개와_결과를_지나_첫_지도로_간다() {
+    func 약관과_질문_세_개와_결과를_지나_첫_지도로_간다() {
         let viewModel = viewModel(at: .createMap)
-        #expect(viewModel.uiState.path == [.placeTypes, .preference, .companion, .result, .createMap])
+        #expect(viewModel.uiState.path == [.terms, .placeTypes, .preference, .companion, .result, .createMap])
     }
 
     @Test(arguments: [OnboardingStep.placeTypes, .preference, .companion])
@@ -45,7 +46,57 @@ struct OnboardingViewModelTests {
         let viewModel = OnboardingViewModel()
         viewModel.advance(from: .intro)
         viewModel.advance(from: .intro)
-        #expect(viewModel.uiState.path == [.placeTypes])
+        #expect(viewModel.uiState.path == [.terms])
+    }
+
+    @Test
+    func 필수_약관만_모두_체크해도_시작할_수_있다() {
+        let viewModel = viewModel(at: .terms)
+        for term in OnboardingTerm.allCases where term.isRequired {
+            #expect(!viewModel.uiState.canAdvance(from: .terms))
+            viewModel.setAgreement(true, to: term)
+        }
+        #expect(!viewModel.uiState.agreesToAllTerms)
+        viewModel.advance(from: .terms)
+        #expect(viewModel.uiState.currentStep == .placeTypes)
+    }
+
+    @Test(arguments: [OnboardingTerm.service, .privacy, .location, .age])
+    func 필수_약관을_하나라도_풀면_시작할_수_없다(term: OnboardingTerm) {
+        let viewModel = viewModel(at: .terms)
+        viewModel.setAgreesToAllTerms(true)
+        viewModel.setAgreement(false, to: term)
+        #expect(!viewModel.uiState.agreesToAllTerms)
+        viewModel.advance(from: .terms)
+        #expect(viewModel.uiState.currentStep == .terms)
+    }
+
+    @Test
+    func 모두_동의는_선택_항목까지_체크하고_다시_누르면_모두_푼다() {
+        let viewModel = viewModel(at: .terms)
+        viewModel.setAgreement(true, to: .service)
+        viewModel.setAgreesToAllTerms(true)
+        #expect(viewModel.uiState.agreedTerms == Set(OnboardingTerm.allCases))
+
+        viewModel.setAgreesToAllTerms(false)
+        #expect(viewModel.uiState.agreedTerms.isEmpty)
+    }
+
+    @Test
+    func 하나씩_모두_체크하면_모두_동의도_켜진다() {
+        let viewModel = viewModel(at: .terms)
+        OnboardingTerm.allCases.forEach { viewModel.setAgreement(true, to: $0) }
+        #expect(viewModel.uiState.agreesToAllTerms)
+    }
+
+    @Test
+    func 전문은_글이_있는_세_약관만_볼_수_있다() {
+        let terms = OnboardingTerm.allCases.filter { $0.document != nil }
+        #expect(terms == [.service, .privacy, .location])
+        for document in terms.compactMap(\.document) {
+            // 화면이 조항 제목으로 줄을 구분한다.
+            #expect(Set(document.sections.map(\.title)).count == document.sections.count)
+        }
     }
 
     @Test
@@ -92,10 +143,10 @@ struct OnboardingViewModelTests {
     @Test
     func 시스템_뒤로_가기는_앞_단계로만_돌린다() {
         let viewModel = viewModel(at: .companion)
-        viewModel.systemDidChangePath([.placeTypes])
+        viewModel.systemDidChangePath([.terms, .placeTypes])
         #expect(viewModel.uiState.currentStep == .placeTypes)
 
-        viewModel.systemDidChangePath([.placeTypes, .result])
+        viewModel.systemDidChangePath([.terms, .placeTypes, .result])
         #expect(viewModel.uiState.currentStep == .placeTypes)
     }
 

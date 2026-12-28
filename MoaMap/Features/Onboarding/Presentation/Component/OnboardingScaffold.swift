@@ -7,15 +7,18 @@ extension Color {
 
 /// 첫 화면을 뺀 온보딩 화면의 틀. 상단 바와 `header` · `footer` 는 고정이고 `content` 만 스크롤된다.
 struct OnboardingScaffold<Header: View, Content: View, Footer: View>: View {
+    /// 상단 바 가운데 제목.
+    var title: String?
     let onBack: () -> Void
-    let onSkip: () -> Void
+    /// 없으면 「건너뛰기」가 나오지 않는다.
+    var onSkip: (() -> Void)?
     @ViewBuilder let header: Header
     @ViewBuilder let content: Content
     @ViewBuilder let footer: Footer
 
     var body: some View {
         VStack(spacing: 0) {
-            OnboardingTopBar(onBack: onBack, onSkip: onSkip)
+            OnboardingTopBar(title: title, onBack: onBack, onSkip: onSkip)
                 .padding(.top, 20)
                 // 고양이 그림이 상단 바까지 올라온다. 버튼이 그림 위에 있어야 한다.
                 .zIndex(1)
@@ -64,10 +67,13 @@ struct OnboardingBackground: View {
 }
 
 private struct OnboardingTopBar: View {
+    let title: String?
     let onBack: () -> Void
-    let onSkip: () -> Void
+    let onSkip: (() -> Void)?
     @Environment(\.moaColors) private var colors
     @Environment(\.moaTypography) private var typography
+
+    private let titleInset: CGFloat = 70
 
     var body: some View {
         HStack {
@@ -82,17 +88,31 @@ private struct OnboardingTopBar: View {
             }
             .accessibilityLabel(A11yLabel.back)
             Spacer()
-            Button(action: onSkip) {
-                Text("건너뛰기")
-                    .moaTextStyle(typography.button3)
-                    .foregroundStyle(colors.textAssistive)
-                    .contentShape(MinimumTapArea())
+            if let onSkip {
+                Button(action: onSkip) {
+                    Text("건너뛰기")
+                        .moaTextStyle(typography.button3)
+                        .foregroundStyle(colors.textAssistive)
+                        .contentShape(MinimumTapArea())
+                }
             }
         }
         .buttonStyle(.plain)
         .padding(.leading, 18)
         .padding(.trailing, 20)
         .frame(minHeight: 52)
+        .overlay {
+            if let title {
+                Text(title)
+                    .moaTextStyle(typography.title2)
+                    .foregroundStyle(colors.textNormal)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .accessibilityAddTraits(.isHeader)
+                    // 뒤로가기 버튼이 차지하는 폭만큼 양쪽을 비워 가운데를 지킨다.
+                    .padding(.horizontal, titleInset)
+            }
+        }
     }
 }
 

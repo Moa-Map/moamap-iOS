@@ -13,5 +13,6 @@ func 접근성_이름은_약속한_문구와_같다() {
     #expect(A11yLabel.removePlace(placeName: "을지로 한약방 커피") == "을지로 한약방 커피 담기 취소")
     #expect(A11yLabel.inviteToggle == "친구랑 같이 쓰기")
     #expect(A11yLabel.copyInviteLink == "초대 링크 복사")
+    #expect(A11yLabel.viewTerm(title: "서비스 이용약관") == "서비스 이용약관 보기")
     #expect(A11yLabel.onboardingStep(current: 2, total: 3) == "3단계 중 2단계")
 }

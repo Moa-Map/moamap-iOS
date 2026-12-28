@@ -16,6 +16,7 @@ struct OnboardingView: View {
     private func destination(_ step: OnboardingStep) -> some View {
         switch step {
         case .intro: EmptyView()
+        case .terms: OnboardingTermsView(viewModel: viewModel)
         case .placeTypes, .preference, .companion: OnboardingQuestionView(step: step, viewModel: viewModel)
         case .result: OnboardingResultView(viewModel: viewModel)
         case .createMap: OnboardingCreateMapView(viewModel: viewModel)

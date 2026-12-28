@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 nonisolated enum OnboardingStep: CaseIterable, Hashable, Sendable {
-    case intro, placeTypes, preference, companion, result, createMap
+    case intro, terms, placeTypes, preference, companion, result, createMap
 
     static let questions: [OnboardingStep] = [.placeTypes, .preference, .companion]
 
@@ -24,6 +24,7 @@ nonisolated struct OnboardingUiState: Equatable, Sendable {
     fileprivate(set) var phase = OnboardingPhase.steps
     /// 첫 화면 위에 쌓인 단계.
     fileprivate(set) var path: [OnboardingStep] = []
+    fileprivate(set) var agreedTerms: Set<OnboardingTerm> = []
     fileprivate(set) var placeTypes: Set<PlaceType> = []
     fileprivate(set) var preference: PlacePreference?
     fileprivate(set) var companion: Companion?
@@ -32,10 +33,12 @@ nonisolated struct OnboardingUiState: Equatable, Sendable {
     fileprivate(set) var invitesFriend = true
 
     var currentStep: OnboardingStep { path.last ?? .intro }
+    var agreesToAllTerms: Bool { agreedTerms.count == OnboardingTerm.allCases.count }
 
     func canAdvance(from step: OnboardingStep) -> Bool {
         switch step {
         case .intro, .result: true
+        case .terms: agreedTerms.isSuperset(of: OnboardingTerm.required)
         case .placeTypes: !placeTypes.isEmpty
         case .preference: preference != nil
         case .companion: companion != nil
@@ -74,6 +77,19 @@ final class OnboardingViewModel {
 
     func dismissInvite() {
         uiState.phase = .finished
+    }
+
+    func setAgreement(_ agrees: Bool, to term: OnboardingTerm) {
+        if agrees {
+            uiState.agreedTerms.insert(term)
+        } else {
+            uiState.agreedTerms.remove(term)
+        }
+    }
+
+    /// 선택 항목까지 한꺼번에 바꾼다.
+    func setAgreesToAllTerms(_ agrees: Bool) {
+        uiState.agreedTerms = agrees ? Set(OnboardingTerm.allCases) : []
     }
 
     func togglePlaceType(_ type: PlaceType) {
