@@ -40,7 +40,7 @@ struct OnboardingIntroView: View {
                 .padding(.bottom, max(14, freeSpace * 109 / 358))
             }
         }
-        .background { OnboardingBackground() }
+        .background { MoaMapPaperBackground() }
         .toolbar(.hidden, for: .navigationBar)
     }
 }
