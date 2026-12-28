@@ -1,0 +1,17 @@
+import Testing
+@testable import MoaMap
+
+/// 상대 플랫폼과 같은 문구여야 한다.
+@Test
+func 접근성_이름은_약속한_문구와_같다() {
+    #expect(A11yLabel.back == "뒤로가기")
+    #expect(A11yLabel.clearText == "입력 지우기")
+    #expect(A11yLabel.loginGoogle == "구글로 로그인")
+    #expect(A11yLabel.loginKakao == "카카오로 로그인")
+    #expect(A11yLabel.mapNameInput == "지도 이름")
+    #expect(A11yLabel.addPlace(placeName: "을지로 한약방 커피") == "을지로 한약방 커피 담기")
+    #expect(A11yLabel.removePlace(placeName: "을지로 한약방 커피") == "을지로 한약방 커피 담기 취소")
+    #expect(A11yLabel.inviteToggle == "친구랑 같이 쓰기")
+    #expect(A11yLabel.copyInviteLink == "초대 링크 복사")
+    #expect(A11yLabel.onboardingStep(current: 2, total: 3) == "3단계 중 2단계")
+}
