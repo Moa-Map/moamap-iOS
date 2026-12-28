@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// 새 앱의 뼈대. 탭 내용이 만들어지면 `ComingSoonView` 자리를 바꾼다.
+/// 네 탭은 예시 값을 보여 주는 화면이다.
+/// shortcut: 갈 화면이 없는 버튼은 눌러도 반응이 없다, 그 화면을 만들 때 연결한다.
 struct MainTabView: View {
     @State private var selection = MainTab.home
 
@@ -8,7 +9,7 @@ struct MainTabView: View {
         // 탭을 오가도 각 화면의 상태가 남도록 시스템 TabView 를 쓰고 바만 새로 그린다.
         TabView(selection: $selection) {
             ForEach(MainTab.allCases) { tab in
-                ComingSoonView(title: tab.title)
+                screen(tab)
                     .toolbar(.hidden, for: .tabBar)
                     .tag(tab)
             }
@@ -21,24 +22,15 @@ struct MainTabView: View {
                 .ignoresSafeArea(edges: .bottom)
         }
     }
-}
 
-private struct ComingSoonView: View {
-    let title: String
-    @Environment(\.moaColors) private var colors
-    @Environment(\.moaTypography) private var typography
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Text(title)
-                .moaTextStyle(typography.title2)
-                .foregroundStyle(colors.textNormal)
-            Text("준비 중이에요")
-                .moaTextStyle(typography.body2)
-                .foregroundStyle(colors.textAssistive)
+    @ViewBuilder
+    private func screen(_ tab: MainTab) -> some View {
+        switch tab {
+        case .home: HomeView()
+        case .map: MyMapView()
+        case .log: LogView()
+        case .my: MyPageView()
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background { colors.backgroundPrimary.ignoresSafeArea() }
     }
 }
 

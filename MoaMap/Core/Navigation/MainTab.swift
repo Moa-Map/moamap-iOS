@@ -15,5 +15,8 @@ nonisolated enum MainTab: String, CaseIterable, Identifiable {
         }
     }
 
+    /// 화면 위 큰 제목. 탭 이름과 다른 것은 지도뿐이다.
+    var screenTitle: String { self == .map ? "내 지도" : title }
+
     var iconName: String { "tab-\(rawValue)" }
 }
