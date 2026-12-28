@@ -11,5 +11,6 @@ nonisolated enum A11yLabel {
 
     static func addPlace(placeName: String) -> String { "\(placeName) 담기" }
     static func removePlace(placeName: String) -> String { "\(placeName) 담기 취소" }
+    static func viewTerm(title: String) -> String { "\(title) 보기" }
     static func onboardingStep(current: Int, total: Int) -> String { "\(total)단계 중 \(current)단계" }
 }
