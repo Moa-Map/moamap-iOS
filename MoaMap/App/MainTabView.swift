@@ -3,7 +3,7 @@ import SwiftUI
 /// 네 탭은 예시 값을 보여 주는 화면이다.
 /// shortcut: 갈 화면이 없는 버튼은 눌러도 반응이 없다, 그 화면을 만들 때 연결한다.
 struct MainTabView: View {
-    @State private var selection = MainTab.home
+    @State private var selection = MainTab.log
 
     var body: some View {
         // 탭을 오가도 각 화면의 상태가 남도록 시스템 TabView 를 쓰고 바만 새로 그린다.

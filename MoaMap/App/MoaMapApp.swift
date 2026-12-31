@@ -18,7 +18,8 @@ struct MoaMapApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            // 디자인 확인용 빌드라 온보딩 없이 로그 탭부터 보여 준다. 이 브랜치는 main 에 머지하지 않는다.
+            MainTabView()
         }
     }
 }
